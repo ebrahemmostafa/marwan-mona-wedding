@@ -784,7 +784,7 @@ body.revealed .after { display: block; }
 
 /* ---------- no kids ---------- */
 .nokids__icon {
-  width: 76px; height: 76px;
+  width: 92px; height: 92px;
   margin: 0 auto 18px;
   color: var(--navy);
 }
@@ -819,7 +819,7 @@ body.revealed .after { display: block; }
   color: var(--steel);
 }
 .monogram__wreath { position: absolute; inset: 0; width: 100%; height: 100%; color: #8fa6c4; }
-.mm { position: relative; width: 58%; height: auto; overflow: visible; transform: translateY(2px); }
+.mm { position: relative; width: 46%; height: auto; overflow: visible; transform: translateY(2px); }
 .mm__l {
   font-family: "Bodoni Moda", "Didot", "Bodoni 72", serif;
   font-size: 200px;
@@ -924,3 +924,5 @@ body.revealed .after { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .gallery .marquee__track { animation-duration: 60s !important; animation-iteration-count: infinite !important; }
 }
+
+.nowrap { white-space: nowrap; }

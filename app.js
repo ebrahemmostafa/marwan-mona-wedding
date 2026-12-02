@@ -434,7 +434,7 @@
      - after the reveal, 5 s of stillness → glides to the end
      ========================================================= */
   const AUTO_DELAY = 5000;
-  const SPEED = 62; // px per second
+  const SPEED = 52; // px per second
   let phase = 1;            // 1 = before reveal, 2 = after reveal
   let userTookOver = false; // phase 1 only
   let autoOn = false, idleTimer = null, rafId = 0, lastTs = 0, posY = 0;
