@@ -917,3 +917,6 @@ body.revealed .after { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .marquee__track { animation-duration: 120s; }
 }
+
+/* day + time under the big countdown date */
+.cd-day { font-size: 1.14rem; font-weight: 700; letter-spacing: .24em; color: var(--navy); margin-top: 6px; }
