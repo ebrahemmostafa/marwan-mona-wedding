@@ -302,9 +302,9 @@
   }
 
   /* =========================================================
-     COUNTDOWN — 27 Dec 2026, 6:00 PM Cairo (UTC+2)
+     COUNTDOWN — 27 Dec 2026, 5:30 PM Cairo (UTC+2)
      ========================================================= */
-  const TARGET = Date.UTC(2026, 11, 27, 16, 0, 0);
+  const TARGET = Date.UTC(2026, 11, 27, 15, 30, 0);
   const cd = { d: $("#cdD"), h: $("#cdH"), m: $("#cdM"), s: $("#cdS") };
   let cdTimer = null;
   const pad = (n) => String(n).padStart(2, "0");

@@ -11,7 +11,7 @@
   <meta property="og:image" content="assets/img/door-bow.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600;1,700&family=Pinyon+Script&family=Great+Vibes&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/img/door-bow.jpg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -67,7 +67,7 @@
         <div class="scratch" data-i="1"><div class="scratch__value"><b>Dec</b><small>Month</small></div><canvas></canvas></div>
         <div class="scratch" data-i="2"><div class="scratch__value"><b>2026</b><small>Year</small></div><canvas></canvas></div>
       </div>
-      <p class="reveal__done" id="revealDone">Sunday · Six o'clock in the evening</p>
+      <p class="reveal__done" id="revealDone">Sunday · Half past five in the evening</p>
     </section>
 
     <!-- everything below unlocks after the scratch -->
@@ -88,7 +88,7 @@
             <div class="ic-rule"><span></span><svg viewBox="0 0 120 120"><use href="#snowflake"/></svg><span></span></div>
             <p class="ic-caps ic-caps--sm">Sunday</p>
             <div class="ic-date"><span>27</span><i></i><span>December</span><i></i><span>2026</span></div>
-            <p class="ic-caps ic-caps--sm">At 6:00 PM</p>
+            <p class="ic-caps ic-caps--sm">At 5:30 PM</p>
             <div class="ic-rule"><span></span><i></i><span></span></div>
             <p class="ic-venue">Sky Resort</p>
             <p class="ic-caps ic-caps--sm">New Cairo, Egypt</p>
@@ -108,7 +108,7 @@
           <div class="cd-box"><b id="cdS">00</b><small>Seconds</small></div>
         </div>
         <p class="big-date reveal-up">27 <i>·</i> 12 <i>·</i> 2026</p>
-        <p class="caps reveal-up">Sunday · 6:00 PM</p>
+        <p class="caps reveal-up">Sunday · 5:30 PM</p>
       </section>
 
       <!-- ============ TIMELINE ============ -->
@@ -172,9 +172,17 @@
 
       <!-- ============ CLOSING ============ -->
       <section class="section closing" id="closing">
-        <div class="monogram reveal-up">
+        <div class="monogram reveal-up" role="img" aria-label="M and M monogram">
           <svg class="monogram__wreath" viewBox="0 0 200 200" aria-hidden="true"><use href="#wreath"/></svg>
-          <span>M<i>&amp;</i>M</span>
+          <svg class="mm" viewBox="0 30 310 340" aria-hidden="true">
+            <text class="mm__l" x="30" y="180">M</text>
+            <text class="mm__l" x="112" y="352">M</text>
+            <!-- the top M's heavy diagonal sweeps on past its baseline -->
+            <path class="mm__fill" d="M104 168 L118 166 C130 196 142 224 156 252 C149 228 132 200 104 168 Z"/>
+            <!-- infinity swash: hairline loop + one swelling stroke -->
+            <path class="mm__swash" d="M168 206 C128 182 42 168 16 192 C0 210 28 238 82 231 C132 224 198 188 250 185 C286 183 300 207 280 221 C260 235 210 228 168 206"/>
+            <path class="mm__swash mm__swash--thick" d="M104 228 C146 219 196 192 240 186"/>
+          </svg>
         </div>
         <p class="italic reveal-up">Your presence is the most precious gift.<br/>We can't wait to celebrate with you.</p>
         <p class="names names--sm shimmer reveal-up">Mona &amp; Marwan</p>
