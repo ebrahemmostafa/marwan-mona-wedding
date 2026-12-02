@@ -295,10 +295,110 @@
 
   function allRevealed() {
     body.classList.add("revealed");
+    celebrate();
     startCountdown();
     // resume the gentle auto-scroll after a quiet pause
     phase = 2;
     scheduleAuto(AUTO_DELAY);
+  }
+
+  /* =========================================================
+     CELEBRATION — confetti, ribbons, hearts & flakes after the scratch
+     ========================================================= */
+  function celebrate() {
+    const cv = document.createElement("canvas");
+    cv.className = "confetti";
+    cv.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cv);
+    const cx = cv.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let W, H;
+    const size = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size(); addEventListener("resize", size);
+
+    const COLORS = ["#ffffff", "#dfe8f3", "#bcd4ee", "#9db6d6", "#7f9cc2", "#2c4469", "#c9d3df", "#e9dcbc"];
+    const KINDS = ["rect", "rect", "rect", "ribbon", "ribbon", "dot", "heart", "flake"];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const parts = [];
+    const rnd = (a, b) => a + Math.random() * (b - a);
+
+    function burst(x, y, angle, spread, n, power) {
+      for (let i = 0; i < n; i++) {
+        const a = angle + rnd(-spread, spread);
+        const v = rnd(power * .55, power);
+        parts.push({
+          x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+          kind: KINDS[(Math.random() * KINDS.length) | 0],
+          color: COLORS[(Math.random() * COLORS.length) | 0],
+          s: rnd(6, 11), rot: rnd(0, 6.28), vr: rnd(-.25, .25),
+          flip: rnd(0, 6.28), vf: rnd(.08, .2), life: 0, max: rnd(220, 320),
+        });
+      }
+    }
+    const k = reduce ? .35 : 1;
+    // two side cannons + a centre pop, then a soft shower from the top
+    burst(-10, H * .72, -Math.PI / 3, .35, 70 * k, 19);
+    burst(W + 10, H * .72, -Math.PI * 2 / 3, .35, 70 * k, 19);
+    burst(W / 2, H * .55, -Math.PI / 2, 1.1, 50 * k, 14);
+    setTimeout(() => { for (let i = 0; i < 60 * k; i++) burst(rnd(0, W), rnd(-H * .45, -15), Math.PI / 2, .3, 1, 3); }, 450);
+    setTimeout(() => {
+      burst(-10, H * .8, -Math.PI / 2.6, .3, 40 * k, 17);
+      burst(W + 10, H * .8, -Math.PI / 1.6, .3, 40 * k, 17);
+    }, 700);
+    if (navigator.vibrate) try { navigator.vibrate([40, 60, 40]); } catch (e) {}
+
+    function heart(r) {
+      cx.beginPath();
+      cx.moveTo(0, r * .35);
+      cx.bezierCurveTo(-r * 1.1, -r * .35, -r * .45, -r * 1.05, 0, -r * .4);
+      cx.bezierCurveTo(r * .45, -r * 1.05, r * 1.1, -r * .35, 0, r * .35);
+      cx.fill();
+    }
+    function flake(r) {
+      cx.lineWidth = 1.4; cx.strokeStyle = cx.fillStyle;
+      for (let i = 0; i < 6; i++) {
+        cx.rotate(Math.PI / 3);
+        cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(0, -r);
+        cx.moveTo(0, -r * .55); cx.lineTo(r * .25, -r * .78);
+        cx.moveTo(0, -r * .55); cx.lineTo(-r * .25, -r * .78);
+        cx.stroke();
+      }
+    }
+
+    function tick() {
+      cx.clearRect(0, 0, W, H);
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i];
+        p.life++;
+        p.vx *= .985; p.vy = p.vy * .985 + .22;
+        if (p.vy > 3.2) p.vy = 3.2;                      // flutter, not fall
+        p.x += p.vx + Math.sin(p.life * .05 + p.flip) * .6;
+        p.y += p.vy; p.rot += p.vr; p.flip += p.vf;
+        const fade = Math.min(1, (p.max - p.life) / 40);
+        if (fade <= 0 || p.y > H + 30) { parts.splice(i, 1); continue; }
+        cx.save();
+        cx.globalAlpha = fade;
+        cx.translate(p.x, p.y); cx.rotate(p.rot);
+        cx.fillStyle = p.color;
+        if (p.color === "#ffffff") { cx.shadowColor = "rgba(44,68,105,.35)"; cx.shadowBlur = 3; }
+        const sy = Math.cos(p.flip);                      // 3D tumble
+        if (p.kind === "rect") { cx.scale(1, sy); cx.fillRect(-p.s / 2, -p.s * .3, p.s, p.s * .6); }
+        else if (p.kind === "ribbon") {
+          cx.scale(1, sy); cx.beginPath();
+          cx.moveTo(-p.s * .9, 0);
+          cx.quadraticCurveTo(-p.s * .3, -p.s * .6, 0, 0);
+          cx.quadraticCurveTo(p.s * .3, p.s * .6, p.s * .9, 0);
+          cx.lineWidth = 2.6; cx.strokeStyle = p.color; cx.stroke();
+        }
+        else if (p.kind === "dot") { cx.beginPath(); cx.arc(0, 0, p.s * .3, 0, 6.28); cx.fill(); }
+        else if (p.kind === "heart") { cx.scale(Math.abs(sy) * .4 + .6, 1); heart(p.s * .75); }
+        else flake(p.s * .8);
+        cx.restore();
+      }
+      if (parts.length) requestAnimationFrame(tick);
+      else { removeEventListener("resize", size); cv.remove(); }
+    }
+    requestAnimationFrame(tick);
   }
 
   /* =========================================================
