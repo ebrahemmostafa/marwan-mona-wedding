@@ -798,6 +798,13 @@ body.revealed .after { display: block; }
   color: var(--navy);
 }
 .nokids__text { max-width: 420px; margin-left: auto; margin-right: auto; text-wrap: balance; }
+.nokids__ar {
+  margin-top: 18px;
+  font-family: "Amiri", "Cormorant Garamond", serif;
+  font-size: clamp(1.3rem, 5.6vw, 1.7rem);
+  line-height: 1.7;
+  color: var(--steel);
+}
 .nokids .divider { margin-top: 30px; }
 
 /* ---------- closing ---------- */
