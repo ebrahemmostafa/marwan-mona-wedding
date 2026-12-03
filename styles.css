@@ -930,3 +930,28 @@ body.revealed .after { display: block; }
 
 /* closing date, larger */
 .closing__date { font-size: 1.3rem; font-weight: 600; letter-spacing: .22em; color: var(--navy); margin-top: 8px; }
+
+/* ---------- credit line ---------- */
+.credit {
+  margin-top: 64px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1rem;
+  letter-spacing: .04em;
+  color: var(--steel, #6f86a6);
+}
+.credit__heart { font-style: normal; color: #9db6d6; margin: 0 .15em; }
+.credit a {
+  font-family: var(--caps);
+  font-style: normal;
+  font-weight: 700;
+  font-size: .82rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--navy);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(44,68,105,.35);
+  padding-bottom: 1px;
+  margin-left: .2em;
+}
+.credit a:hover, .credit a:focus-visible { border-bottom-color: var(--navy); }
