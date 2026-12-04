@@ -434,7 +434,7 @@
      - after the reveal, 5 s of stillness → glides to the end
      ========================================================= */
   const AUTO_DELAY = 5000;
-  const SPEED = 52; // px per second
+  const SPEED = 42; // px per second
   let phase = 1;            // 1 = before reveal, 2 = after reveal
   let userTookOver = false; // phase 1 only
   let autoOn = false, idleTimer = null, rafId = 0, lastTs = 0, posY = 0;
@@ -505,7 +505,7 @@
     const box = document.querySelector(".marquee");
     const track = box && box.querySelector(".marquee__track");
     if (!track) return;
-    const AUTO = 18;              // px per second, gentle drift to the left
+    const AUTO = 12;              // px per second, gentle drift to the left
     let x = 0, half = 0, vel = -AUTO, dragging = false, lastX = 0, lastT = 0, visible = false, raf = 0, prev = 0;
     const measure = () => { half = track.scrollWidth / 2; };
     const wrap = () => { if (!half) return; x = x % half; if (x > 0) x -= half; };
