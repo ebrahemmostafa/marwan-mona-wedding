@@ -267,16 +267,49 @@
       if (revealedCount === scratches.length) allRevealed();
     }
 
+    // hands-free reveal: wipe the foil away in a quick zig-zag, then finish
+    function autoReveal() {
+      if (done) return;
+      if (!w) paint();
+      const rows = 7, dur = 900, pts = [];
+      for (let i = 0; i <= rows; i++) {
+        const y = (h * (i + 0.5)) / (rows + 1);
+        pts.push({ x: i % 2 ? w * 0.95 : w * 0.05, y });
+      }
+      const t0 = performance.now();
+      let prevIdx = 0, prevPt = pts[0];
+      (function anim(t) {
+        if (done) return;
+        const k = Math.min(1, (t - t0) / dur);
+        const f = k * (pts.length - 1);
+        const i = Math.min(pts.length - 2, Math.floor(f));
+        const a = pts[i], b = pts[i + 1], u = f - i;
+        const cur = { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u };
+        if (i !== prevIdx) { scratch(prevPt, pts[i]); prevPt = pts[i]; prevIdx = i; }
+        scratch(prevPt, cur); prevPt = cur;
+        if (k < 1) requestAnimationFrame(anim);
+        else {
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.fillRect(0, 0, w, h);
+          ctx.globalCompositeOperation = "source-over";
+          complete();
+        }
+      })(t0);
+    }
+    el._autoReveal = autoReveal;
+
     c.addEventListener("pointerdown", (e) => {
       if (done) return;
       e.preventDefault();
       drawing = true; touched = true;
+      scratchActivity();
       try { c.setPointerCapture(e.pointerId); } catch (_) {}
       last = pos(e);
       scratch(last, last);
     });
     c.addEventListener("pointermove", (e) => {
       if (!drawing || done) return;
+      scratchActivity();
       const p = pos(e);
       scratch(last, p);
       last = p;
@@ -292,6 +325,27 @@
     document.fonts && document.fonts.ready.then(() => { if (!touched && !done) paint(); });
   }
   scratches.forEach(setupScratch);
+
+  /* If nobody scratches for 5 s while the circles are on screen,
+     reveal them by themselves, one after another. */
+  const SCRATCH_IDLE = 5000;
+  let scratchTimer = null, revealInView = false, autoRevealed = false;
+  function armScratchTimer() {
+    clearTimeout(scratchTimer);
+    if (!revealInView || autoRevealed || revealedCount === scratches.length) return;
+    scratchTimer = setTimeout(() => {
+      if (!finished) { armScratchTimer(); return; }   // still behind the door
+      autoRevealed = true;
+      scratches.forEach((el, i) => setTimeout(() => el._autoReveal && el._autoReveal(), i * 380));
+    }, SCRATCH_IDLE);
+  }
+  function scratchActivity() { armScratchTimer(); }
+  new IntersectionObserver(([en]) => {
+    revealInView = en.isIntersecting;
+    if (revealInView) armScratchTimer(); else clearTimeout(scratchTimer);
+  }, { threshold: 0.6 }).observe($("#reveal .scratch-row") || scratches[0] || $("#reveal"));
+  // count the 5 s from when the page comes to rest, not while it is still moving
+  window.addEventListener("scroll", () => { if (revealInView && !autoRevealed) armScratchTimer(); }, { passive: true });
 
   function allRevealed() {
     body.classList.add("revealed");
